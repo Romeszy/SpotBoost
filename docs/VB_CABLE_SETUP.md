@@ -1,6 +1,6 @@
 # Configuration de VB-CABLE
 
-VB-CABLE est un pilote tiers externe. Spotify Booster ne le télécharge, ne l’installe, ne le met à jour et ne le redistribue pas.
+VB-CABLE est un pilote tiers externe. SpotBoost ne le télécharge, ne l’installe, ne le met à jour et ne le redistribue pas.
 
 ## Télécharger depuis l’éditeur
 
@@ -19,14 +19,14 @@ sorties des applications choisies
   → CABLE Input (périphérique de rendu Windows)
   → câble virtuel
   → CABLE Output (périphérique de capture Windows)
-  → Spotify Booster
+  → SpotBoost
   → casque ou enceintes
 ```
 
 Le nom paraît inversé si l’on pense du point de vue de l’application :
 
 - **CABLE Input** est l’entrée du câble, donc une sortie pour les applications ;
-- **CABLE Output** est la sortie du câble, donc une source de capture pour Booster.
+- **CABLE Output** est la sortie du câble, donc une source de capture pour SpotBoost.
 
 ## Installer
 
@@ -38,11 +38,11 @@ Le nom paraît inversé si l’on pense du point de vue de l’application :
 6. Vérifiez que **CABLE Input** apparaît parmi les sorties.
 7. Vérifiez que **CABLE Output** apparaît parmi les entrées.
 
-Ces opérations appartiennent au pilote tiers. Spotify Booster n’en contrôle ni le succès ni la désinstallation.
+Ces opérations appartiennent au pilote tiers. SpotBoost n’en contrôle ni le succès ni la désinstallation.
 
 ## Choisir les applications à router
 
-1. Ouvrez l’assistant de routage de Spotify Booster.
+1. Ouvrez l’assistant de routage de SpotBoost.
 2. Conservez Spotify, sélectionné par défaut, ou cochez aussi Discord, Google
    Chrome, Microsoft Edge, Opera GX, Mozilla Firefox ou Brave.
 3. Pour une autre application, ajoutez son nom de processus, avec ou sans
@@ -56,19 +56,19 @@ Ces opérations appartiennent au pilote tiers. Spotify Booster n’en contrôle 
 8. Si une application ne change pas immédiatement de sortie, fermez-la puis
    relancez-la.
 
-La liste dans Booster sert de guide et de détecteur de processus. Elle ne
+La liste dans SpotBoost sert de guide et de détecteur de processus. Elle ne
 change pas les réglages Windows. Tout programme réellement routé vers CABLE
 Input sera traité, qu’il soit coché ou non dans l’assistant.
 
 Pour Discord, changez uniquement le périphérique de **sortie** de
 l’application. Ne choisissez jamais CABLE Input/CABLE Output comme microphone
 ou périphérique d’entrée Discord. Le câble transporte la sortie Discord
-complète : Booster ne peut pas isoler une personne, un bot ou un salon.
+complète : SpotBoost ne peut pas isoler une personne, un bot ou un salon.
 
 Pour un navigateur, le processus sélectionné transporte la sortie complète du
-navigateur. Booster ne peut pas isoler un onglet.
+navigateur. SpotBoost ne peut pas isoler un onglet.
 
-## Configurer Spotify Booster
+## Configurer SpotBoost
 
 1. Ouvrez l’assistant de routage.
 2. Cliquez sur **Actualiser**.
@@ -79,7 +79,7 @@ navigateur. Booster ne peut pas isoler un onglet.
 7. Vérifiez **Signal reçu** et les vu-mètres.
 8. Montez progressivement le volume physique, puis le gain DSP si nécessaire.
 
-Ne choisissez pas CABLE Input comme sortie de Booster. Une sortie virtuelle est refusée pour réduire le risque de boucle.
+Ne choisissez pas CABLE Input comme sortie de SpotBoost. Une sortie virtuelle est refusée pour réduire le risque de boucle.
 
 ## Format conseillé
 
@@ -95,16 +95,16 @@ Pour le premier diagnostic :
 ## Test manuel sûr
 
 1. Baissez le volume physique.
-2. Dans Booster, sélectionnez Spotify et une seconde application de test, par
+2. Dans SpotBoost, sélectionnez Spotify et une seconde application de test, par
    exemple Discord ou un navigateur.
 3. Dans le mélangeur Windows, routez seulement Spotify vers CABLE Input.
-4. Démarrez Booster à `0 dB`, mode Protégé, puis confirmez que Spotify anime le
+4. Démarrez SpotBoost à `0 dB`, mode Protégé, puis confirmez que Spotify anime le
    vu-mètre et sort sur le casque ou les enceintes.
 5. Lancez un son dans la seconde application : il doit rester sur sa sortie
-   habituelle et ne pas entrer dans le vu-mètre de Booster.
+   habituelle et ne pas entrer dans le vu-mètre de SpotBoost.
 6. Routez ensuite la sortie de cette seconde application vers CABLE Input ; son
-   signal doit maintenant entrer dans Booster.
-7. Décochez cette application dans Booster sans changer Windows : son signal
+   signal doit maintenant entrer dans SpotBoost.
+7. Décochez cette application dans SpotBoost sans changer Windows : son signal
    doit continuer à être traité, preuve que la sélection ne contrôle pas le
    câble.
 8. Pour Discord, vérifiez que le microphone reste sur son entrée habituelle.
@@ -122,7 +122,7 @@ La route a été ouverte puis arrêtée sans erreur, mais aucun signal n’a ét
 ## Aucun signal
 
 - confirmez que l’application testée utilise CABLE Input ;
-- confirmez que Booster capture CABLE Output ;
+- confirmez que SpotBoost capture CABLE Output ;
 - lancez un son dans l’application ;
 - cliquez sur Actualiser ;
 - vérifiez que les endpoints ne sont pas désactivés ;
@@ -133,21 +133,21 @@ La route a été ouverte puis arrêtée sans erreur, mais aucun signal n’a ét
 
 Arrêtez immédiatement le moteur et baissez le volume.
 
-- ne renvoyez pas Booster vers un endpoint virtuel ;
+- ne renvoyez pas SpotBoost vers un endpoint virtuel ;
 - désactivez **Écouter ce périphérique** sur CABLE Output ;
 - vérifiez qu’aucun outil de mixage ne renvoie la sortie vers CABLE Input ;
 - gardez le microphone hors de cette route.
 
 ## Désinstaller VB-CABLE
 
-1. Arrêtez Spotify Booster.
+1. Arrêtez SpotBoost.
 2. Rendez une sortie physique à chaque application routée vers le câble.
 3. Désactivez le démarrage automatique du traitement.
 4. Suivez la procédure de désinstallation de VB-Audio.
 5. Redémarrez Windows si demandé.
-6. Actualisez les périphériques dans Booster et choisissez une nouvelle route valide.
+6. Actualisez les périphériques dans SpotBoost et choisissez une nouvelle route valide.
 
-Spotify Booster ne supprime aucun pilote.
+SpotBoost ne supprime aucun pilote.
 
 ## Licence et support
 

@@ -12,7 +12,7 @@ const bootstrap = fileURLToPath(new URL('./bootstrap-supabase-local.ps1', import
 const opensslHelp=spawnSync('openssl',['x509','-help'],{encoding:'utf8'});
 const canGenerateDatedCertificates=opensslHelp.status===0 &&
   `${opensslHelp.stdout}${opensslHelp.stderr}`.includes('-not_before');
-const fixturePrefixes=['spotify-booster-assets-','spotify-booster-outside-'];
+const fixturePrefixes=['spotboost-assets-','spotboost-outside-'];
 const initialFixtureNames=new Set(readdirSync(tmpdir()).filter(name=>fixturePrefixes.some(prefix=>name.startsWith(prefix))));
 const fixtureDirectories=new Set();
 function fixtureDirectory(prefix) {
@@ -29,7 +29,7 @@ after(()=>{
   assert.deepEqual(remaining,[],'test suite must leave no new private fixture directory');
 });
 function fixture() {
-  const dir = fixtureDirectory('spotify-booster-assets-');
+  const dir = fixtureDirectory('spotboost-assets-');
   const jwk = jwkFromScalar(Buffer.from([1]));
   return { dir, jwk };
 }
@@ -273,7 +273,7 @@ test('native parse details and injected secret markers never enter error output'
 });
 
 test('canonical confinement refuses symlinked staging paths', () => {
-  const { dir, jwk } = fixture(); const outside=fixtureDirectory('spotify-booster-outside-');
+  const { dir, jwk } = fixture(); const outside=fixtureDirectory('spotboost-outside-');
   const target=join(outside,'key.json'); writeFileSync(target,JSON.stringify([jwk]));
   const link=join(dir,'linked'); symlinkSync(outside,link,'junction');
   const result=run('validate-jwk',join(link,'key.json'),dir);

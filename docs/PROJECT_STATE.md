@@ -5,7 +5,7 @@
 Interface et canal GitHub réunis pour une release Windows x64. Versions app,
 assembly et scripts alignées sur 0.2.2. Les releases distantes précédentes sont
 des préversions : elles expliquent la réponse 404 du canal stable, le dépôt étant
-public. Release stable : https://github.com/Romeszy/Spotify-Booster/releases/tag/v0.2.2
+public. Release stable : https://github.com/Romeszy/SpotBoost/releases/tag/v0.2.2
 Tag distinct, anciennes releases conservées. Source du paquet : commit
 `71302bf4be84ca1ecc7df73cd49f5423c11650fc`. Notes : `releases/v0.2.2.md`.
 
@@ -50,7 +50,7 @@ Date de mise à jour : 6 août 2026.
 
 ## Synthèse
 
-Spotify Booster possède un desktop audio WPF testable et une fondation
+SpotBoost possède un desktop audio WPF testable et une fondation
 commerciale Phase A intégrée dans la solution. Les implémentations API, Auth,
 base/RLS et DSP/V3 existent. Le schéma PostgreSQL Phase A est déployé sur le
 projet Supabase hébergé ; l’API applicative, SMTP, le domaine, les opérations
@@ -121,7 +121,7 @@ SHA-256
 
 ## Implémenté Phase A
 
-- `SpotifyBooster.Contracts`, `SpotifyBooster.Auth` et `SpotifyBooster.Api` ;
+- `SpotBoost.Contracts`, `SpotBoost.Auth` et `SpotBoost.Api` ;
 - JWT `RS256`/`ES256`, cache JWKS 10 minutes borné à 32 clés, gates 60 secondes
   et fail-closed, y compris exception transport inattendue, timeout tardif,
   wraparound fatal et sauts d’horloge murale ;
@@ -186,7 +186,7 @@ SHA-256
 ## Validation manuelle encore requise
 
 - transit réel de bout en bout avec Spotify puis une seconde application ;
-- preuve qu’une application cochée mais non routée n’entre pas dans Booster ;
+- preuve qu’une application cochée mais non routée n’entre pas dans SpotBoost ;
 - preuve qu’une application non cochée mais réellement routée est traitée ;
 - Discord : sortie complète seulement, microphone inchangé, absence
   d’isolation de personne/bot ;

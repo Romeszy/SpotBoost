@@ -10,7 +10,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $artifactsDirectory = Join-Path $repoRoot "artifacts"
 $checksumsDirectory = Join-Path $artifactsDirectory "checksums"
 $reportsDirectory = Join-Path $artifactsDirectory "reports"
-$solution = Join-Path $repoRoot "SpotifyBooster.sln"
+$solution = Join-Path $repoRoot "SpotBoost.sln"
 $localDotnet = Join-Path $repoRoot ".dotnet\dotnet.exe"
 $dotnet = if (Test-Path -LiteralPath $localDotnet) {
     $localDotnet
@@ -24,7 +24,7 @@ else {
     $dotnetCommand.Source
 }
 
-$version = "0.2.2"
+$version = "0.2.3"
 $branch = (& git -C $repoRoot branch --show-current).Trim()
 $commit = (& git -C $repoRoot rev-parse HEAD).Trim()
 $shortCommit = (& git -C $repoRoot rev-parse --short=12 HEAD).Trim()
@@ -154,7 +154,7 @@ $utf8WithoutBom = [System.Text.UTF8Encoding]::new($false)
 
 $finishedAt = Get-Date
 $report = @(
-    "Spotify Booster release report"
+    "SpotBoost release report"
     "Version: $version"
     "Informational version: $informationalVersion"
     "Branch: $branch"

@@ -7,17 +7,19 @@ import { fileURLToPath } from 'node:url';
 
 const backendRoot = fileURLToPath(new URL('..', import.meta.url));
 const supabaseOrigin = new URL('https://127.0.0.1:54321');
-const apiOrigin = new URL(process.env.SPOTIFY_BOOSTER_API_ORIGIN ??
+const apiOrigin = new URL(process.env.SPOTBOOST_API_ORIGIN ??
+  process.env.SPOTIFY_BOOSTER_API_ORIGIN ??
   'http://127.0.0.1:5080');
-const publishableKey = process.env.SPOTIFY_BOOSTER_PUBLISHABLE_KEY ??
+const publishableKey = process.env.SPOTBOOST_PUBLISHABLE_KEY ??
+  process.env.SPOTIFY_BOOSTER_PUBLISHABLE_KEY ??
   'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH';
 const certificatePath = process.env.SUPABASE_CA_FILE ??
   fileURLToPath(new URL('../supabase/.local/tls/supabase-local.crt', import.meta.url));
-const apiLogPath = process.env.SPOTIFY_BOOSTER_API_LOG;
+const apiLogPath = process.env.SPOTBOOST_API_LOG ?? process.env.SPOTIFY_BOOSTER_API_LOG;
 const supabaseCli = process.env.SUPABASE_CLI;
 const certificate = readFileSync(certificatePath);
 const dataApiClientSource = readFileSync(new URL(
-  '../../src/SpotifyBooster.Api/DataApiClient.cs', import.meta.url), 'utf8');
+  '../../src/SpotBoost.Api/DataApiClient.cs', import.meta.url), 'utf8');
 const jwtLogPattern =
   /\beyJ[A-Za-z0-9_-]{7,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/u;
 const projectId = 'spotify-booster-commercial-phase-a';

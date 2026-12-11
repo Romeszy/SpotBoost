@@ -2,7 +2,7 @@
 param(
     [switch]$NoRestore,
     [ValidatePattern("^\d+\.\d+\.\d+$")]
-    [string]$Version = "0.2.2",
+    [string]$Version = "0.2.3",
     [string]$InformationalVersion = $Version
 )
 
@@ -63,7 +63,7 @@ function Assert-PortableArtifactIsClean {
         "appsettings.json",
         "LICENSE.txt",
         "portable.mode",
-        "SpotifyBooster-Portable-x64.exe",
+        "SpotBoost-Portable-x64.exe",
         "THIRD_PARTY_NOTICES.md",
         "licenses/DOTNET-LICENSE.txt",
         "licenses/DOTNET-THIRD-PARTY-NOTICES.txt",
@@ -113,7 +113,7 @@ function Assert-PortableArtifactIsClean {
 }
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$project = Join-Path $repoRoot "src\SpotifyBooster.App\SpotifyBooster.App.csproj"
+$project = Join-Path $repoRoot "src\SpotBoost.App\SpotBoost.App.csproj"
 $outputDirectory = Join-Path $repoRoot "artifacts\portable"
 $localDotnet = Join-Path $repoRoot ".dotnet\dotnet.exe"
 $dotnet = if (Test-Path -LiteralPath $localDotnet) {
@@ -159,8 +159,8 @@ if ($LASTEXITCODE -ne 0) {
     throw "dotnet publish failed with exit code $LASTEXITCODE."
 }
 
-$publishedExe = Join-Path $outputDirectory "SpotifyBooster.App.exe"
-$releaseExe = Join-Path $outputDirectory "SpotifyBooster-Portable-x64.exe"
+$publishedExe = Join-Path $outputDirectory "SpotBoost.App.exe"
+$releaseExe = Join-Path $outputDirectory "SpotBoost-Portable-x64.exe"
 if (-not (Test-Path -LiteralPath $publishedExe)) {
     throw "Published executable was not found at '$publishedExe'."
 }
@@ -172,7 +172,7 @@ if (-not (Test-Path -LiteralPath $requiredConfig)) {
 }
 
 Get-ChildItem -LiteralPath $outputDirectory -File |
-    Where-Object { $_.Name -notin @("SpotifyBooster-Portable-x64.exe", "appsettings.json") } |
+    Where-Object { $_.Name -notin @("SpotBoost-Portable-x64.exe", "appsettings.json") } |
     Remove-Item -Force
 
 foreach ($requiredNotice in @(

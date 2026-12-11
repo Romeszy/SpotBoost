@@ -37,10 +37,10 @@ transit audio matériel multi-application reste manuel et non validé ici.
 ## Build et tests .NET
 
 ```powershell
-& ".\.dotnet\dotnet.exe" restore .\SpotifyBooster.sln --locked-mode
-& ".\.dotnet\dotnet.exe" build .\SpotifyBooster.sln --configuration Release --no-restore
-& ".\.dotnet\dotnet.exe" test .\SpotifyBooster.sln --configuration Release --no-build
-& ".\.dotnet\dotnet.exe" format .\SpotifyBooster.sln --verify-no-changes --no-restore
+& ".\.dotnet\dotnet.exe" restore .\SpotBoost.sln --locked-mode
+& ".\.dotnet\dotnet.exe" build .\SpotBoost.sln --configuration Release --no-restore
+& ".\.dotnet\dotnet.exe" test .\SpotBoost.sln --configuration Release --no-build
+& ".\.dotnet\dotnet.exe" format .\SpotBoost.sln --verify-no-changes --no-restore
 ```
 
 - [x] build sans erreur ni avertissement important ;
@@ -102,7 +102,7 @@ permissif ne sont autorisés.
 - [x] callback audio sans réseau, fichier, verrou long ou allocation ;
 - [x] panique, débranchement et reconstruction testés ;
 - [ ] **Sign-off matériel :** transit réel d’une application sélectionnée →
-  câble → Booster → sortie testé manuellement ;
+  câble → SpotBoost → sortie testé manuellement ;
 - [ ] **Sign-off sécurité auditive :** casque testé à faible niveau uniquement.
 
 ## Documentation et livraison

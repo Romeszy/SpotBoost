@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = Split-Path -Parent $PSScriptRoot
-[xml]$window = Get-Content -LiteralPath (Join-Path $repo 'src/SpotifyBooster.App/MainWindow.xaml') -Raw
+[xml]$window = Get-Content -LiteralPath (Join-Path $repo 'src/SpotBoost.App/MainWindow.xaml') -Raw
 $expected = Get-Content -LiteralPath (Join-Path $repo 'tests/fixtures/main-window-bindings.json') -Raw | ConvertFrom-Json
 $actual = @($window.SelectNodes('//@*') | ForEach-Object {
     foreach ($match in [regex]::Matches($_.Value, '\{Binding\s+([^},\s]+)')) {

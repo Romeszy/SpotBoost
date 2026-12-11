@@ -8,9 +8,9 @@
 - un câble audio virtuel compatible installé séparément ;
 - Desktop Runtime .NET 8 pour un paquet framework-dependent.
 
-Spotify Booster ne fournit aucun pilote, ne demande aucun privilège
+SpotBoost ne fournit aucun pilote, ne demande aucun privilège
 administrateur et ne configure pas le routage à votre place. La version
-applicative courante est `0.2.1`.
+applicative courante est `0.2.3`.
 
 .NET 8 atteint sa fin de support le 10 novembre 2026. Un paquet public maintenu après cette date devra migrer vers une version .NET prise en charge ou documenter explicitement son exception.
 
@@ -19,14 +19,14 @@ applicative courante est `0.2.1`.
 Depuis la racine :
 
 ```powershell
-& ".\.dotnet\dotnet.exe" restore .\SpotifyBooster.sln --locked-mode
-& ".\.dotnet\dotnet.exe" build .\SpotifyBooster.sln --configuration Release --no-restore
+& ".\.dotnet\dotnet.exe" restore .\SpotBoost.sln --locked-mode
+& ".\.dotnet\dotnet.exe" build .\SpotBoost.sln --configuration Release --no-restore
 ```
 
 Le build de développement se trouve sous :
 
 ```text
-src\SpotifyBooster.App\bin\Release\net8.0-windows10.0.19041.0\
+src\SpotBoost.App\bin\Release\net8.0-windows10.0.19041.0\
 ```
 
 Pour le portable self-contained et l’installateur NSIS utilisateur, consultez [PACKAGING.md](PACKAGING.md). NSIS 3.12 produit les deux artefacts depuis un commit propre. Ils restent non signés ; le rapport de provenance, les résultats TRX et les hashes de la construction courante se trouvent sous `artifacts`.
@@ -39,8 +39,8 @@ Pour VB-CABLE :
 
 - les applications choisies envoient leur sortie vers le périphérique de rendu
   **CABLE Input** ;
-- Spotify Booster capture le périphérique **CABLE Output** ;
-- Spotify Booster renvoie ensuite le son vers la sortie physique.
+- SpotBoost capture le périphérique **CABLE Output** ;
+- SpotBoost renvoie ensuite le son vers la sortie physique.
 
 Voir [VB_CABLE_SETUP.md](VB_CABLE_SETUP.md) pour la procédure détaillée.
 
@@ -75,7 +75,7 @@ Le bouton du mélangeur ouvre `ms-settings:apps-volume`. Le bouton Son ouvre `ms
    Microsoft Edge, Opera GX, Mozilla Firefox et Brave.
 3. Pour une application non intégrée, ajoutez son nom de processus, avec ou
    sans `.exe`, par exemple `vlc` ou `tidal.exe`. Le chemin complet n’est pas
-   accepté ; Spotify Booster lui-même est refusé.
+   accepté ; SpotBoost lui-même est refusé.
 4. Lancez chaque application sélectionnée et démarrez un son à faible niveau.
 5. Ouvrez **Paramètres Windows → Système → Son → Mélangeur de volume**.
 6. Pour chaque application choisie, sélectionnez **CABLE Input** comme sortie.
@@ -83,7 +83,7 @@ Le bouton du mélangeur ouvre `ms-settings:apps-volume`. Le bouton Son ouvre `ms
    habituelles.
 8. Pour Discord, changez uniquement sa **sortie**. Gardez le microphone sur son
    entrée physique habituelle.
-9. Dans Spotify Booster, cliquez sur **Actualiser**.
+9. Dans SpotBoost, cliquez sur **Actualiser**.
 10. Choisissez **CABLE Output** comme source virtuelle.
 11. Choisissez votre casque ou vos enceintes comme sortie physique.
 12. Activez le moteur à `0 dB` en mode Protégé.
@@ -147,9 +147,9 @@ Si une combinaison est déjà réservée, les autres raccourcis restent utilisab
 3. Vérifiez que Spotify anime le vu-mètre d’entrée et sort sur le périphérique
    physique choisi.
 4. Lancez un son dans la seconde application sans la router vers le câble : il
-   ne doit pas apparaître dans le vu-mètre de Booster.
+   ne doit pas apparaître dans le vu-mètre de SpotBoost.
 5. Routez sa sortie vers CABLE Input : elle doit maintenant être traitée.
-6. Décochez cette application dans Booster sans modifier Windows : son signal
+6. Décochez cette application dans SpotBoost sans modifier Windows : son signal
    doit rester traité. Ce test confirme que la liste ne modifie pas le câble.
 7. Pour Discord, confirmez que le microphone reste sur son entrée habituelle et
    que toutes les voix/bots audibles sont mélangés. Pour un navigateur,
@@ -174,22 +174,22 @@ place :
 1. Côté constructeur, produisez l’installateur depuis un worktree propre et ne
    le transmettez que si `artifacts\reports\release-report.txt` indique
    `Status: Complete` et `Worktree: clean`.
-2. Transmettez `SpotifyBooster-Setup-x64.exe` et son SHA-256 issu du manifeste
+2. Transmettez `SpotBoost-Setup-x64.exe` et son SHA-256 issu du manifeste
    de cette même construction. Les anciens hashes du dépôt ne valident pas un
    nouvel installateur.
-3. Sur le PC de l’ami, quittez réellement Spotify Booster depuis le tray. Ne
+3. Sur le PC de l’ami, quittez réellement SpotBoost depuis le tray. Ne
    laissez pas le moteur ou l’exécutable actif pendant le remplacement.
 4. N’exécutez pas l’ancien désinstalleur : lancez l’installateur `0.2.1` sous le
    même compte Windows afin qu’il remplace les binaires dans
-   `%LOCALAPPDATA%\Programs\Spotify Booster`.
+   `%LOCALAPPDATA%\Programs\SpotBoost`.
 5. Vérifiez les composants facultatifs. Si le démarrage automatique installé
    était déjà actif, l’installateur présélectionne cette option ; décochez-la
    seulement si vous voulez le désactiver.
 6. Relancez l’application. Les réglages sous
-   `%LOCALAPPDATA%\SpotifyBooster` doivent être conservés ; vérifiez la source,
+   `%LOCALAPPDATA%\SpotBoost` doivent être conservés ; vérifiez la source,
    la sortie, la sélection d’applications et les processus personnalisés.
 7. Ouvrez **Applications installées** dans Windows et vérifiez que Spotify
-   Booster affiche la version `0.2.1`, puis rejouez au minimum les étapes 1 à 11
+   SpotBoost affiche la version `0.2.1`, puis rejouez au minimum les étapes 1 à 11
    du test manuel ci-dessus.
 
 Les binaires actuels ne sont pas signés. Windows peut donc afficher un
@@ -204,13 +204,13 @@ nouveau dossier avant de supprimer l’ancien.
 
 ## Désinstallation
 
-Spotify Booster n’installe aucun service ou pilote. Pour retirer une copie portable :
+SpotBoost n’installe aucun service ou pilote. Pour retirer une copie portable :
 
 1. quittez réellement l’application depuis le tray ;
 2. désactivez **Démarrer avec Windows** ;
 3. supprimez le dossier de l’application ;
-4. supprimez facultativement `%LOCALAPPDATA%\SpotifyBooster`.
+4. supprimez facultativement `%LOCALAPPDATA%\SpotBoost`.
 
 Le câble virtuel est indépendant. Désinstallez-le selon les instructions de son éditeur.
 
-L’installateur NSIS généré installe par utilisateur sous `%LOCALAPPDATA%\Programs\Spotify Booster` et fournit `Uninstall.exe`. Il propose de conserver ou supprimer les réglages/logs lors d’une désinstallation interactive. Le cycle complet installation/désinstallation reste à valider sur une machine propre avant diffusion.
+L’installateur NSIS généré installe par utilisateur sous `%LOCALAPPDATA%\Programs\SpotBoost` et fournit `Uninstall.exe`. Il propose de conserver ou supprimer les réglages/logs lors d’une désinstallation interactive. Le cycle complet installation/désinstallation reste à valider sur une machine propre avant diffusion.

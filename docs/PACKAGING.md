@@ -2,7 +2,7 @@
 
 ## Surface implémentée
 
-La version applicative et les scripts de release utilisent `0.2.2` pour `win-x64`.
+La version applicative et les scripts de release utilisent `0.2.3` pour `win-x64`.
 
 | Fichier | Rôle |
 |---|---|
@@ -11,7 +11,7 @@ La version applicative et les scripts de release utilisent `0.2.2` pour `win-x64
 | `scripts\publish-portable.ps1` | publication self-contained single-file et création du mode portable |
 | `scripts\build-installer.ps1` | compilation de l’installateur NSIS |
 | `scripts\package-release.ps1` | nettoyage contrôlé, build, tests, portable, installateur, hashes et rapport |
-| `installer\SpotifyBooster.nsi` | définition de l’installateur utilisateur |
+| `installer\SpotBoost.nsi` | définition de l’installateur utilisateur |
 
 Ces fichiers sont implémentés, mais leur présence ne prouve pas qu’une release complète a réussi.
 
@@ -73,7 +73,7 @@ Ne distribuez rien si `artifacts\reports\release-report.txt` ne contient pas `St
 
 ```text
 artifacts\portable\
-├── SpotifyBooster-Portable-x64.exe
+├── SpotBoost-Portable-x64.exe
 ├── appsettings.json
 ├── LICENSE.txt
 ├── THIRD_PARTY_NOTICES.md
@@ -104,14 +104,14 @@ Le fichier `portable.mode` place les réglages dans `Data\settings.json` et les 
 `build-installer.ps1` attend le portable, `appsettings.json`, l’icône locale et NSIS 3.x, puis produit :
 
 ```text
-artifacts\installer\SpotifyBooster-Setup-x64.exe
+artifacts\installer\SpotBoost-Setup-x64.exe
 ```
 
 L’installateur :
 
 - demande le niveau `user`, sans élévation ;
-- installe sous `%LOCALAPPDATA%\Programs\Spotify Booster` ;
-- renomme le binaire installé en `SpotifyBooster.exe` ;
+- installe sous `%LOCALAPPDATA%\Programs\SpotBoost` ;
+- renomme le binaire installé en `SpotBoost.exe` ;
 - crée le raccourci du menu Démarrer ;
 - propose un raccourci Bureau ;
 - propose le démarrage automatique utilisateur ;
@@ -121,7 +121,7 @@ L’installateur :
 - installe un désinstalleur ;
 - embarque `LICENSE.txt`, `THIRD_PARTY_NOTICES.md` et le dossier `licenses`.
 
-À la désinstallation, les binaires et raccourcis sont supprimés. En mode interactif, l’utilisateur choisit s’il veut aussi supprimer `%LOCALAPPDATA%\SpotifyBooster`. En mode silencieux, les réglages et logs sont conservés.
+À la désinstallation, les binaires et raccourcis sont supprimés. En mode interactif, l’utilisateur choisit s’il veut aussi supprimer `%LOCALAPPDATA%\SpotBoost`. En mode silencieux, les réglages et logs sont conservés.
 
 L’installateur ne contient pas VB-CABLE et n’installe aucun pilote.
 
@@ -153,8 +153,8 @@ pas être présenté comme une release commerciale. Elle a :
 
 - réussi le build Release sans avertissement ni erreur ;
 - réussi `162/162` tests ;
-- produit `artifacts\portable\SpotifyBooster-Portable-x64.exe` ;
-- produit `artifacts\installer\SpotifyBooster-Setup-x64.exe` avec NSIS 3.12 ;
+- produit `artifacts\portable\SpotBoost-Portable-x64.exe` ;
+- produit `artifacts\installer\SpotBoost-Setup-x64.exe` avec NSIS 3.12 ;
 - conserve les trois preuves TRX sous `artifacts\reports\tests` ;
 - produit un rapport `Status: Complete` et `Worktree: clean`.
 

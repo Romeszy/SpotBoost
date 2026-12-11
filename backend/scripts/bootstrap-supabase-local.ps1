@@ -128,7 +128,7 @@ try {
             Set-PrivateDirectory $stageSupabaseRoot
             [System.IO.File]::WriteAllText(
                 $stageConfigPath,
-                "project_id = `"spotify-booster-signing-stage`"`n`n[auth]`nsigning_keys_path = `"./signing_keys.json`"`n",
+                "project_id = `"spotboost-signing-stage`"`n`n[auth]`nsigning_keys_path = `"./signing_keys.json`"`n",
                 (New-Object System.Text.UTF8Encoding($false)))
             Set-PrivateFile $stageConfigPath
             $stageStream = [System.IO.File]::Open($stageSigningPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)

@@ -1,8 +1,8 @@
 {
-  "name": "spotify-booster-backend-tooling",
+  "name": "spotboost-backend-tooling",
   "version": "1.0.0",
   "private": true,
-  "description": "Pinned local Supabase development tooling for Spotify Booster.",
+  "description": "Pinned local Supabase development tooling for SpotBoost.",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=20"

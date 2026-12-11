@@ -78,7 +78,7 @@ silencieusement. Protégé et Direct acceptent leurs valeurs non demi-dB valides
 Ne remplacez pas un fichier V3 par son backup dans une version qui ne comprend
 pas le schéma correspondant. Pour revenir :
 
-1. fermer Spotify Booster ;
+1. fermer SpotBoost ;
 2. sauvegarder le V3 et les logs ;
 3. installer la version compatible avec V1 ou V2 ;
 4. restaurer le backup correspondant sous contrôle manuel ;

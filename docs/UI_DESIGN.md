@@ -80,7 +80,7 @@ documentée et testée.
 
 L’assistant en sept étapes explique avant d’agir :
 
-1. topologie applications choisies → câble → Booster → sortie ;
+1. topologie applications choisies → câble → SpotBoost → sortie ;
 2. installation externe de VB-CABLE ;
 3. présence de CABLE Input/CABLE Output ;
 4. choix de Spotify, Discord, Chrome, Edge, Opera GX, Firefox, Brave ou de
@@ -208,8 +208,8 @@ L’implémentation fournit :
 
 Les fichiers sous `Assets` sont des ressources locales originales du projet :
 
-- `SpotifyBooster.ico` ;
-- `SpotifyBooster-inactive.ico` ;
+- `SpotBoost.ico` ;
+- `SpotBoost-inactive.ico` ;
 - déclinaisons PNG de 16 à 1024 px ;
 - source chromatique locale.
 

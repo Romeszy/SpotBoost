@@ -52,7 +52,7 @@ function normalizeJwk(document) {
   try {
     privateKey = createPrivateKey({ key: jwk, format: 'jwk' });
     publicKey = createPublicKey(privateKey);
-    const message = Buffer.from('spotify-booster-local-signing-key-validation');
+    const message = Buffer.from('spotboost-local-signing-key-validation');
     const signature = sign('sha256', message, privateKey);
     if (!verify('sha256', message, publicKey, signature)) fail('signing_roundtrip_failed');
   } catch { fail('invalid_p256_key_material'); }

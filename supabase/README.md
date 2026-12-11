@@ -1,6 +1,6 @@
 # Migrations du projet Supabase lié
 
-Ce dossier porte l’historique du projet Supabase distant **Spotify Booster**.
+Ce dossier porte l’historique du projet Supabase distant **SpotBoost**.
 Il est distinct de `backend/supabase`, qui reste la stack locale TLS/ES256
 normative du gate Auth/API Phase A.
 

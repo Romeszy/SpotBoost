@@ -3,7 +3,7 @@ $RunningOnWindows = $env:OS -eq 'Windows_NT'
 . (Join-Path $PSScriptRoot 'process-helpers.ps1')
 
 $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
-$fixtureRoot = Join-Path $tempRoot ('spotify-booster-process-tree-' + [guid]::NewGuid().ToString('N'))
+$fixtureRoot = Join-Path $tempRoot ('spotboost-process-tree-' + [guid]::NewGuid().ToString('N'))
 $parentScript = Join-Path $fixtureRoot 'parent.ps1'
 $childScript = Join-Path $fixtureRoot 'child.ps1'
 $marker = Join-Path $fixtureRoot 'child.pid'
@@ -43,7 +43,7 @@ $child.WaitForExit()
     }
     $canonicalFixture = [IO.Path]::GetFullPath($fixtureRoot)
     if ($canonicalFixture.StartsWith($tempRoot + '\') -and
-        [IO.Path]::GetFileName($canonicalFixture) -match '^spotify-booster-process-tree-[0-9a-f]{32}$') {
+        [IO.Path]::GetFileName($canonicalFixture) -match '^spotboost-process-tree-[0-9a-f]{32}$') {
         Remove-Item -LiteralPath $canonicalFixture -Recurse -Force -ErrorAction SilentlyContinue
     }
 }

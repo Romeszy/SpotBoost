@@ -1,11 +1,15 @@
-# Spotify Booster
+<img src="src/SpotBoost.App/Assets/SpotBoost-icon-128.png" width="64" height="64" alt="" />
 
-Spotify Booster est un utilitaire audio WPF pour Windows 10 et 11. Il capture
+# SpotBoost
+
+[Télécharger SpotBoost pour Windows x64](https://github.com/Romeszy/SpotBoost/releases/latest)
+
+SpotBoost est un utilitaire audio WPF pour Windows 10 et 11. Il capture
 une source audio virtuelle, applique un traitement DSP local en temps réel,
 puis envoie le résultat vers un casque ou des enceintes.
 
 ```text
-applications choisies → câble audio virtuel → Spotify Booster → sortie physique
+applications choisies → câble audio virtuel → SpotBoost → sortie physique
 ```
 
 Spotify reste sélectionné par défaut. L’assistant sait aussi guider Discord,
@@ -44,7 +48,9 @@ La Phase A ne fournit pas Stripe, abonnement Pro réel, écrans de compte WPF,
 stockage DPAPI, licence hors ligne, updater, mise à jour obligatoire,
 Authenticode, environnement de production ou release commerciale.
 
-La version desktop courante est `0.2.1`. Le 6 août 2026, la restauration
+La version Windows actuelle est **SpotBoost 0.2.3**. Depuis la 0.2.2 installée, ouvrez les réglages et vérifiez les mises à jour. Pour la version portable, conservez le dossier `Data` en remplaçant les fichiers de l’application.
+
+Pour la version 0.2.1 du 6 août 2026, la restauration
 verrouillée et le build Release des 13 projets ont réussi avec `0`
 avertissement et `0` erreur. Le test .NET complet de la solution a réussi
 `415/415` :
@@ -98,16 +104,16 @@ historique. Seul Expert brut utilise la grille `0,5 dB` et le plafond `+75 dB`.
 - un câble audio virtuel compatible installé séparément ;
 - SDK .NET `8.0.423` pour compiler.
 
-Spotify Booster ne télécharge, n’installe et ne redistribue aucun pilote.
+SpotBoost ne télécharge, n’installe et ne redistribue aucun pilote.
 
 ## Compiler et tester
 
 Depuis la racine :
 
 ```powershell
-& ".\.dotnet\dotnet.exe" restore .\SpotifyBooster.sln --locked-mode
-& ".\.dotnet\dotnet.exe" build .\SpotifyBooster.sln --configuration Release --no-restore
-& ".\.dotnet\dotnet.exe" test .\SpotifyBooster.sln --configuration Release --no-build
+& ".\.dotnet\dotnet.exe" restore .\SpotBoost.sln --locked-mode
+& ".\.dotnet\dotnet.exe" build .\SpotBoost.sln --configuration Release --no-restore
+& ".\.dotnet\dotnet.exe" test .\SpotBoost.sln --configuration Release --no-build
 ```
 
 Le SDK local `.\.dotnet\dotnet.exe` est celui vérifié dans ce dépôt. Le support
@@ -117,7 +123,7 @@ prérequis de commercialisation.
 ## Lancer le desktop
 
 ```powershell
-& ".\.dotnet\dotnet.exe" run --project .\src\SpotifyBooster.App\SpotifyBooster.App.csproj
+& ".\.dotnet\dotnet.exe" run --project .\src\SpotBoost.App\SpotBoost.App.csproj
 ```
 
 Au premier démarrage, conservez `0 dB` en mode Protégé. Configurez le câble

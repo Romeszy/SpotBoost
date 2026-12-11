@@ -2,7 +2,7 @@
 
 ## Portée Phase A
 
-`SpotifyBooster.Auth` implémente un adaptateur HTTP Supabase Auth derrière
+`SpotBoost.Auth` implémente un adaptateur HTTP Supabase Auth derrière
 `IAuthenticationService`. Il couvre inscription, connexion, refresh,
 déconnexion locale, renvoi de vérification, demande de reset et changement de
 mot de passe.
@@ -45,7 +45,7 @@ cesse néanmoins de l’utiliser immédiatement.
 
 ## Validation JWT de l’API
 
-`SpotifyBooster.Api` accepte exclusivement :
+`SpotBoost.Api` accepte exclusivement :
 
 - `RS256` avec clé RSA publique ;
 - `ES256` avec courbe P-256 ;

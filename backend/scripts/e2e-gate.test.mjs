@@ -43,20 +43,20 @@ test('migration probe proves object and version rollback before safe cleanup', (
   const runner = atomicity.indexOf('"$CLI" migration up');
   const sqlState = atomicity.indexOf("errcode = 'P0001'");
   const sentinel = atomicity.indexOf(
-    "message = 'SPOTIFY_BOOSTER_ATOMICITY_SENTINEL_7F31A9C2'");
+    "message = 'SPOTBOOST_ATOMICITY_SENTINEL_7F31A9C2'");
   const diagnostics = atomicity.indexOf('get stacked diagnostics');
   const messageCheck = atomicity.indexOf('caught_message is distinct from');
   const sqlStateCheck = atomicity.indexOf(
     "caught_sqlstate is distinct from 'P0001'");
   const executionMarker = atomicity.indexOf(
-    "perform nextval('public.spotify_booster_migration_atomicity_signal')");
+    "perform nextval('public.spotboost_migration_atomicity_signal')");
   const rethrow = atomicity.indexOf('      raise;', executionMarker);
   const rollbackProof = atomicity.indexOf('RESULT="$(docker exec');
 
   assert.match(atomicity,
-    /SIGNAL='public\.spotify_booster_migration_atomicity_signal'/u);
+    /SIGNAL='public\.spotboost_migration_atomicity_signal'/u);
   assert.match(atomicity, /errcode = 'P0001'/u);
-  assert.match(atomicity, /message = 'SPOTIFY_BOOSTER_ATOMICITY_SENTINEL_[A-F0-9]+'/u);
+  assert.match(atomicity, /message = 'SPOTBOOST_ATOMICITY_SENTINEL_[A-F0-9]+'/u);
   assert.ok(runner >= 0);
   assert.ok(executionMarker >= 0);
   assert.ok(sqlState < sentinel);
@@ -92,13 +92,13 @@ test('migration probe proves object and version rollback before safe cleanup', (
 });
 
 test('WSL gate confines runtime, logs, and cleanup to temporary paths', () => {
-  assert.match(finalGate, /mktemp -d \/tmp\/spotify-booster-validation/u);
+  assert.match(finalGate, /mktemp -d \/tmp\/spotboost-validation/u);
   assert.match(finalGate, />"\$TOOL_DIR\/dotnet-restore\.log"/u);
   assert.match(finalGate, />"\$TOOL_DIR\/dotnet-build\.log"/u);
   assert.match(finalGate, /SSL_CERT_FILE="\$CERT"/u);
   assert.match(finalGate, /kill "\$API_PID"/u);
   assert.match(finalGate,
-    /SpotifyBooster\.Api\/bin\/Release\/net8\.0\/SpotifyBooster\.Api\.dll/u);
+    /SpotBoost\.Api\/bin\/Release\/net8\.0\/SpotBoost\.Api\.dll/u);
   assert.doesNotMatch(finalGate, /"\$DOTNET" run/u);
   assert.match(finalGate, /if ! wait_for_api_port_release; then/u);
   assert.match(finalGate, /validation_cleanup=api_port_remaining/u);
@@ -150,7 +150,7 @@ test('secret scanner distinguishes .NET categories from JWTs and exact values', 
   const jwtPattern =
     /\beyJ[A-Za-z0-9_-]{7,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/u;
   const namespace =
-    'SpotifyBooster.Api.DataApiReadinessProbe.System.Net.Http.HttpClient';
+    'SpotBoost.Api.DataApiReadinessProbe.System.Net.Http.HttpClient';
   const fakeJwt =
     'eyJhbGciOiJFUzI1NiJ9.eyJzdWIiOiJmaXh0dXJlIn0.AAAAAAAAAAAAAAAAAAAA';
   const exactSensitiveValue = 'generated-sensitive-fixture';

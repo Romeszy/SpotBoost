@@ -7,9 +7,9 @@ un backend de production ni une offre commerciale opérationnelle.
 
 ```mermaid
 flowchart LR
-    WPF["SpotifyBooster.App<br/>client public non fiable"]
-    Auth["SpotifyBooster.Auth"]
-    API["SpotifyBooster.Api<br/>HTTPS"]
+    WPF["SpotBoost.App<br/>client public non fiable"]
+    Auth["SpotBoost.Auth"]
+    API["SpotBoost.Api<br/>HTTPS"]
     SA["Supabase Auth"]
     DB["PostgreSQL + RLS"]
     Stripe["Stripe<br/>Phase B"]
@@ -32,25 +32,25 @@ administrateur. L’API valide l’identité et PostgreSQL applique RLS.
 ## Projets et dépendances autorisées
 
 ```text
-SpotifyBooster.Contracts      → aucune dépendance projet
-SpotifyBooster.Core           → Contracts
-SpotifyBooster.Dsp            → aucune dépendance projet
-SpotifyBooster.Audio          → Core, Dsp
-SpotifyBooster.Infrastructure → Core
-SpotifyBooster.Auth           → Core, Contracts
-SpotifyBooster.Api            → Contracts
-SpotifyBooster.App            → Core, Audio, Infrastructure, Dsp
+SpotBoost.Contracts      → aucune dépendance projet
+SpotBoost.Core           → Contracts
+SpotBoost.Dsp            → aucune dépendance projet
+SpotBoost.Audio          → Core, Dsp
+SpotBoost.Infrastructure → Core
+SpotBoost.Auth           → Core, Contracts
+SpotBoost.Api            → Contracts
+SpotBoost.App            → Core, Audio, Infrastructure, Dsp
 ```
 
-`SpotifyBooster.App` ne référence pas Auth en Phase A. Cette séparation évite
+`SpotBoost.App` ne référence pas Auth en Phase A. Cette séparation évite
 de présenter des écrans ou un stockage de session non livrés comme
-opérationnels. `SpotifyBooster.Api` ne référence pas Auth : il valide le bearer
+opérationnels. `SpotBoost.Api` ne référence pas Auth : il valide le bearer
 entrant et utilise un appel Data API limité à `/v1/me`.
 
-Les modèles réseau restent dans `SpotifyBooster.Contracts`, sans dépendance
+Les modèles réseau restent dans `SpotBoost.Contracts`, sans dépendance
 projet. Les abstractions applicatives `IAuthenticationService`,
 `IEntitlementService` et `IUpdateService` résident dans
-`SpotifyBooster.Core.Abstractions`. Ainsi, l’adaptateur Auth dépend du Core et
+`SpotBoost.Core.Abstractions`. Ainsi, l’adaptateur Auth dépend du Core et
 des contrats, tandis que les contrats wire ne dépendent d’aucune couche
 applicative.
 

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern("^\d+\.\d+\.\d+$")]
-    [string]$Version = "0.2.2"
+    [string]$Version = "0.2.3"
 )
 
 $ErrorActionPreference = "Stop"
@@ -9,12 +9,12 @@ Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $portableDirectory = Join-Path $repoRoot "artifacts\portable"
-$portableExe = Join-Path $portableDirectory "SpotifyBooster-Portable-x64.exe"
+$portableExe = Join-Path $portableDirectory "SpotBoost-Portable-x64.exe"
 $requiredConfig = Join-Path $portableDirectory "appsettings.json"
-$installerScript = Join-Path $repoRoot "installer\SpotifyBooster.nsi"
+$installerScript = Join-Path $repoRoot "installer\SpotBoost.nsi"
 $outputDirectory = Join-Path $repoRoot "artifacts\installer"
-$outputFile = Join-Path $outputDirectory "SpotifyBooster-Setup-x64.exe"
-$icon = Join-Path $repoRoot "src\SpotifyBooster.App\Assets\SpotifyBooster.ico"
+$outputFile = Join-Path $outputDirectory "SpotBoost-Setup-x64.exe"
+$icon = Join-Path $repoRoot "src\SpotBoost.App\Assets\SpotBoost.ico"
 
 foreach ($requiredFile in @($portableExe, $requiredConfig, $installerScript, $icon)) {
     if (-not (Test-Path -LiteralPath $requiredFile)) {

@@ -4,7 +4,7 @@ param(
     [string]$Configuration = "Release",
     [switch]$NoRestore,
     [ValidatePattern("^\d+\.\d+\.\d+$")]
-    [string]$Version = "0.2.2",
+    [string]$Version = "0.2.3",
     [string]$InformationalVersion = $Version
 )
 
@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$solution = Join-Path $repoRoot "SpotifyBooster.sln"
+$solution = Join-Path $repoRoot "SpotBoost.sln"
 $buildOutput = (Join-Path $repoRoot "artifacts\build\bin").Replace("\", "/") + "/"
 $localDotnet = Join-Path $repoRoot ".dotnet\dotnet.exe"
 $dotnet = if (Test-Path -LiteralPath $localDotnet) {

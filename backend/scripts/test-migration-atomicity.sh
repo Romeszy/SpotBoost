@@ -6,9 +6,9 @@ CLI="${SUPABASE_CLI:-$PROJECT/node_modules/.bin/supabase}"
 PROJECT_ID='spotify-booster-commercial-phase-a'
 VERSION='29991231235959'
 MIGRATION="$PROJECT/supabase/migrations/${VERSION}_atomicity_probe.sql"
-PROBE='public.spotify_booster_migration_atomicity_probe'
-SIGNAL='public.spotify_booster_migration_atomicity_signal'
-LOG_DIR="$(mktemp -d /tmp/spotify-booster-atomicity.XXXXXX)"
+PROBE='public.spotboost_migration_atomicity_probe'
+SIGNAL='public.spotboost_migration_atomicity_signal'
+LOG_DIR="$(mktemp -d /tmp/spotboost-atomicity.XXXXXX)"
 FORBIDDEN_LOG_PATTERN='authorization:[[:space:]]*bearer|refresh_token|@example\.invalid|eyJ[A-Za-z0-9_-]{7,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_(publishable|secret)_[A-Za-z0-9_-]{20,}|service_role|BEGIN[[:space:]]+(RSA |EC )?PRIVATE KEY|postgres(ql)?://[^[:space:]]+|(database_url|db_password|pgpassword|password)[[:space:]]*[:=][[:space:]]*[^[:space:]]+|"(d|p|q|dp|dq|qi)"[[:space:]]*:[[:space:]]*"[A-Za-z0-9_-]{20,}"'
 PROOF_CAPTURED=0
 
@@ -76,7 +76,7 @@ SQL
     cleanup_status=1
   fi
   case "$LOG_DIR" in
-    /tmp/spotify-booster-atomicity.*)
+    /tmp/spotboost-atomicity.*)
       if ! rm -rf -- "$LOG_DIR" || [[ -e "$LOG_DIR" ]]; then
         printf 'migration_atomicity=log_cleanup_failed\n' >&2
         cleanup_status=1
@@ -127,7 +127,7 @@ create sequence ${SIGNAL};
 SQL
 
 cat >"$MIGRATION" <<'SQL'
-create table public.spotify_booster_migration_atomicity_probe(id integer);
+create table public.spotboost_migration_atomicity_probe(id integer);
 do $atomicity$
 declare
   caught_message text;
@@ -136,18 +136,18 @@ begin
   begin
     raise exception using
       errcode = 'P0001',
-      message = 'SPOTIFY_BOOSTER_ATOMICITY_SENTINEL_7F31A9C2';
+      message = 'SPOTBOOST_ATOMICITY_SENTINEL_7F31A9C2';
   exception
     when sqlstate 'P0001' then
       get stacked diagnostics
         caught_message = message_text,
         caught_sqlstate = returned_sqlstate;
       if caught_message is distinct from
-          'SPOTIFY_BOOSTER_ATOMICITY_SENTINEL_7F31A9C2'
+          'SPOTBOOST_ATOMICITY_SENTINEL_7F31A9C2'
         or caught_sqlstate is distinct from 'P0001' then
         raise exception 'unexpected atomicity probe exception';
       end if;
-      perform nextval('public.spotify_booster_migration_atomicity_signal');
+      perform nextval('public.spotboost_migration_atomicity_signal');
       raise;
   end;
 end

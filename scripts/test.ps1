@@ -11,7 +11,7 @@ $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$solution = Join-Path $repoRoot "SpotifyBooster.sln"
+$solution = Join-Path $repoRoot "SpotBoost.sln"
 $buildOutput = (Join-Path $repoRoot "artifacts\build\bin").Replace("\", "/") + "/"
 $localDotnet = Join-Path $repoRoot ".dotnet\dotnet.exe"
 $dotnet = if (Test-Path -LiteralPath $localDotnet) {

@@ -60,7 +60,7 @@ Il n’existe aucun fallback conforme vers HTTP, certificat accept-all,
 nom/chaîne.
 
 Pour retirer la confiance locale, ouvrez `certmgr.msc`, trouvez le certificat
-de développement Spotify Booster dans les autorités racines du compte courant,
+de développement SpotBoost dans les autorités racines du compte courant,
 vérifiez son empreinte contre le fichier local, puis supprimez uniquement ce
 certificat. Arrêtez d’abord la stack.
 
@@ -85,7 +85,7 @@ y compris une application non sélectionnée. Il n’existe aucun contrôle d’
 ou isolement par PID dans le pipeline audio.
 
 Pour Discord, seule la sortie complète doit être routée vers le câble. Le
-microphone doit rester sur son entrée physique ; Booster ne sépare pas une
+microphone doit rester sur son entrée physique ; SpotBoost ne sépare pas une
 personne, un bot ou un salon. Pour Chrome, Edge, Opera GX, Firefox et Brave,
 aucun onglet n’est isolé. Un signal sensible envoyé par erreur vers le câble
 sera traité comme les autres et pourra être audible sur la sortie choisie.
@@ -105,9 +105,9 @@ Elle doit être protégée contre l’abus de capacité au gateway avant product
 Avant livraison :
 
 ```powershell
-& ".\.dotnet\dotnet.exe" restore .\SpotifyBooster.sln --locked-mode
-& ".\.dotnet\dotnet.exe" list .\SpotifyBooster.sln package --vulnerable --include-transitive
-& ".\.dotnet\dotnet.exe" list .\SpotifyBooster.sln package --deprecated --include-transitive
+& ".\.dotnet\dotnet.exe" restore .\SpotBoost.sln --locked-mode
+& ".\.dotnet\dotnet.exe" list .\SpotBoost.sln package --vulnerable --include-transitive
+& ".\.dotnet\dotnet.exe" list .\SpotBoost.sln package --deprecated --include-transitive
 Push-Location .\backend
 npm audit --package-lock-only --audit-level=high
 Pop-Location

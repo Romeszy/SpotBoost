@@ -25,7 +25,7 @@ Fichiers : `MainWindow.xaml/.cs`, `ViewModels/MainViewModel.cs`, `Controls/GainD
 
 Captures locales : `artifacts/ui-refresh/dashboard-final.jpg`, `compact.png`, `expert-confirmation.png`, `settings.png`, `diagnostics.jpg`. Le tableau de bord final illustre +3,5 dB, moteur arrêté. Les captures ne représentent pas un test de traitement sonore.
 
-Reproduction : compiler avec `.\.dotnet\dotnet.exe build src/SpotifyBooster.App/SpotifyBooster.App.csproj -c Release`, puis ouvrir la sortie Release. Pour isoler les préférences, copier les fichiers de sortie dans un dossier de validation, y créer `portable.mode`, puis ouvrir l’exécutable. Le premier démarrage affiche l’assistant ; cliquer sur Vue d’ensemble. Capture de référence : 1380 × 940 DIPs, Windows à 100 %.
+Reproduction : compiler avec `.\.dotnet\dotnet.exe build src/SpotBoost.App/SpotBoost.App.csproj -c Release`, puis ouvrir la sortie Release. Pour isoler les préférences, copier les fichiers de sortie dans un dossier de validation, y créer `portable.mode`, puis ouvrir l’exécutable. Le premier démarrage affiche l’assistant ; cliquer sur Vue d’ensemble. Capture de référence : 1380 × 940 DIPs, Windows à 100 %.
 
 ## Skills & Tools Report
 

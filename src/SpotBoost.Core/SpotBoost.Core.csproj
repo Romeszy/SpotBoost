@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Description>Domain contracts, validated settings and application state for SpotBoost.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SpotBoost.Contracts\SpotBoost.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

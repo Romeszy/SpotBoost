@@ -1,4 +1,4 @@
-# Spotify Booster — direction produit et interface
+# SpotBoost — direction produit et interface
 
 ## Source of truth
 
@@ -11,8 +11,8 @@ Ce document est la source de vérité de l’itération Desktop V2 pour les déc
 - `docs/PROJECT_STATE.md`
 - `docs/SECURITY.md`
 - `docs/TROUBLESHOOTING.md`
-- `src/SpotifyBooster.App/MainWindow.xaml`
-- `src/SpotifyBooster.App/ViewModels/MainViewModel.cs`
+- `src/SpotBoost.App/MainWindow.xaml`
+- `src/SpotBoost.App/ViewModels/MainViewModel.cs`
 
 ## Actualisation visuelle — 30 octobre 2026
 
@@ -38,14 +38,14 @@ Hypothèses explicites :
 
 ## Brand
 
-Spotify Booster est un utilitaire audio Windows spécialisé, précis et rassurant. Son identité associe :
+SpotBoost est un utilitaire audio Windows spécialisé, précis et rassurant. Son identité associe :
 
 - un fond presque noir, des surfaces graphite et une lumière verte contrôlée ;
-- une forme d’onde ascendante originale comme symbole d’amplification ;
+- un ruban angulaire en S évoquant un signal amplifié, vert menthe sur graphite ;
 - une voix directe, humaine et factuelle ;
 - la transparence sur ce qui est traité, limité ou demandé manuellement.
 
-Le nom « Spotify Booster » décrit la destination du produit, mais l’interface ne doit jamais laisser entendre une affiliation avec Spotify.
+Le nom s’écrit « SpotBoost » sur toutes les surfaces. L’interface ne doit jamais laisser entendre une affiliation avec Spotify. Le dessin vectoriel de référence est défini dans `src/SpotBoost.App/Themes/Brand.xaml`. Les exports PNG et ICO reprennent sa silhouette. Dans la zone de notification, le moteur arrêté utilise le même dessin avec un fond gris clair et un signal sombre. L’infobulle indique aussi l’état du moteur.
 
 ## Product goals
 

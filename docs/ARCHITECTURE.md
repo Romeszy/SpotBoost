@@ -2,7 +2,7 @@
 
 ## Frontière du produit
 
-Spotify Booster traite un endpoint virtuel alimenté par routage Windows manuel.
+SpotBoost traite un endpoint virtuel alimenté par routage Windows manuel.
 Spotify reste le choix initial, mais l’interface peut aussi guider Discord,
 Chrome, Edge, Opera GX, Firefox, Brave et des processus personnalisés. La
 sélection et la détection des processus renseignent l’interface ; elles ne
@@ -12,8 +12,8 @@ modifient pas le mélangeur Windows et ne prouvent jamais l’origine du signal.
 sorties des applications choisies dans Windows
   → endpoint de rendu du câble virtuel
   → endpoint de capture correspondant
-  → SpotifyBooster.Audio
-  → SpotifyBooster.Dsp
+  → SpotBoost.Audio
+  → SpotBoost.Dsp
   → endpoint de rendu physique
 ```
 
@@ -27,17 +27,17 @@ par sa sortie audio ; le microphone reste hors du pipeline.
 
 | Projet | Cible | Responsabilité |
 |---|---|---|
-| `SpotifyBooster.App` | `net8.0-windows10.0.19041.0` | WPF, MVVM, navigation, assistant, tray, raccourcis et composition DI |
-| `SpotifyBooster.Contracts` | `net8.0` | contrats Auth, API, entitlements et updates sans WPF |
-| `SpotifyBooster.Core` | `net8.0` | abstractions, modèles, réglages V3, validation et état global |
-| `SpotifyBooster.Audio` | `net8.0-windows10.0.19041.0` | NAudio/WASAPI, endpoints, tampon, formats, resampling et cycle du moteur |
-| `SpotifyBooster.Infrastructure` | `net8.0-windows10.0.19041.0` | JSON, migrations V1/V2, logs, diagnostic, détection des processus audio, registre et URI Windows |
-| `SpotifyBooster.Dsp` | `net8.0` | DSP pur, sans dépendance WPF ou NAudio |
-| `SpotifyBooster.Auth` | `net8.0` | adaptateur Supabase Auth, session en mémoire |
-| `SpotifyBooster.Api` | `net8.0` | API ASP.NET Core, JWT/JWKS, Data API et readiness |
-| `SpotifyBooster.Core.Tests` | Windows/.NET 8 | réglages, migration, persistance, diagnostic, logs et intégration Windows |
-| `SpotifyBooster.Dsp.Tests` | `.NET 8` | conversions, filtres, dynamique, pipeline et signaux hors ligne |
-| `SpotifyBooster.Audio.Tests` | Windows/.NET 8 | route, formats, tampon, mapping DSP, récupération et énumération |
+| `SpotBoost.App` | `net8.0-windows10.0.19041.0` | WPF, MVVM, navigation, assistant, tray, raccourcis et composition DI |
+| `SpotBoost.Contracts` | `net8.0` | contrats Auth, API, entitlements et updates sans WPF |
+| `SpotBoost.Core` | `net8.0` | abstractions, modèles, réglages V3, validation et état global |
+| `SpotBoost.Audio` | `net8.0-windows10.0.19041.0` | NAudio/WASAPI, endpoints, tampon, formats, resampling et cycle du moteur |
+| `SpotBoost.Infrastructure` | `net8.0-windows10.0.19041.0` | JSON, migrations V1/V2, logs, diagnostic, détection des processus audio, registre et URI Windows |
+| `SpotBoost.Dsp` | `net8.0` | DSP pur, sans dépendance WPF ou NAudio |
+| `SpotBoost.Auth` | `net8.0` | adaptateur Supabase Auth, session en mémoire |
+| `SpotBoost.Api` | `net8.0` | API ASP.NET Core, JWT/JWKS, Data API et readiness |
+| `SpotBoost.Core.Tests` | Windows/.NET 8 | réglages, migration, persistance, diagnostic, logs et intégration Windows |
+| `SpotBoost.Dsp.Tests` | `.NET 8` | conversions, filtres, dynamique, pipeline et signaux hors ligne |
+| `SpotBoost.Audio.Tests` | Windows/.NET 8 | route, formats, tampon, mapping DSP, récupération et énumération |
 
 ```text
 App
@@ -133,7 +133,7 @@ Au changement de périphérique, l’utilisateur arrête le moteur, choisit la r
 
 - `TrayIconService` utilise `System.Windows.Forms.NotifyIcon`, deux icônes locales et un menu reconstruit depuis l’état courant.
 - `GlobalHotkeyService` utilise `RegisterHotKey`/`UnregisterHotKey` avec `MOD_NOREPEAT`.
-- `StartupService` écrit une valeur utilisateur `Spotify Booster` sous `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+- `StartupService` écrit une valeur utilisateur `SpotBoost` sous `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
 - La commande enregistrée pointe vers l’exécutable courant et ajoute `--minimized`.
 - Le comportement de fermeture peut masquer dans le tray, demander ou quitter.
 
@@ -144,8 +144,8 @@ Ces fonctions n’installent aucun service et ne demandent aucune élévation.
 Emplacement standard :
 
 ```text
-%LOCALAPPDATA%\SpotifyBooster\settings.json
-%LOCALAPPDATA%\SpotifyBooster\logs\spotify-booster.log
+%LOCALAPPDATA%\SpotBoost\settings.json
+%LOCALAPPDATA%\SpotBoost\logs\spotboost.log
 ```
 
 Si un fichier vide nommé `portable.mode` se trouve à côté de l’exécutable, les réglages sont stockés dans `Data\settings.json` et les logs dans `Data\logs` sous le dossier de l’application.

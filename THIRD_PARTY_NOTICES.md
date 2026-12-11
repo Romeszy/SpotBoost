@@ -17,7 +17,7 @@ Copyright © Mark Heath and contributors.
 - Package: <https://www.nuget.org/packages/NAudio.Wasapi/2.3.0>
 - License: <https://github.com/naudio/NAudio/blob/v2.3.0/license.txt>
 
-Spotify Booster references the smaller `NAudio.Wasapi` package rather than the full `NAudio` metapackage. `NAudio.Core` is resolved transitively.
+SpotBoost references the smaller `NAudio.Wasapi` package rather than the full `NAudio` metapackage. `NAudio.Core` is resolved transitively.
 
 The MIT license is permissive, but redistribution must preserve its copyright and permission notice.
 
@@ -52,7 +52,7 @@ Copyright © Microsoft Corporation and contributors. License: MIT.
 - Repositories: <https://github.com/dotnet/runtime>, <https://github.com/dotnet/extensions>
 - License: <https://github.com/dotnet/runtime/blob/main/LICENSE.TXT>
 
-The 10.0.10 packages support `net8.0`. Spotify Booster still targets .NET 8. .NET 8 support ends on 10 November 2026, so a maintained release must migrate or otherwise address the unsupported runtime after that date.
+The 10.0.10 packages support `net8.0`. SpotBoost still targets .NET 8. .NET 8 support ends on 10 November 2026, so a maintained release must migrate or otherwise address the unsupported runtime after that date.
 
 ### Microsoft.AspNetCore.Authentication.JwtBearer
 
@@ -159,7 +159,7 @@ Copyright © Microsoft Corporation and contributors. License family: MIT.
 
 - License: <https://github.com/dotnet/runtime/blob/main/LICENSE.TXT>
 
-Some version 5.0.0 transitive test dependencies have previously been reported as legacy/deprecated. They are not runtime dependencies of Spotify Booster. Vulnerability and deprecation audits must be rerun for the final release; this notice does not claim a fresh security result.
+Some version 5.0.0 transitive test dependencies have previously been reported as legacy/deprecated. They are not runtime dependencies of SpotBoost. Vulnerability and deprecation audits must be rerun for the final release; this notice does not claim a fresh security result.
 
 ## External software not distributed
 
@@ -183,7 +183,7 @@ be included in WPF release artifacts.
 
 ### NSIS
 
-NSIS 3.12 is the verified build-time dependency used to create `SpotifyBooster-Setup-x64.exe`. It is not a runtime dependency of the portable application. The generated installer contains NSIS installer components, so the distribution includes the applicable NSIS zlib/libpng-style license notice.
+NSIS 3.12 is the verified build-time dependency used to create `SpotBoost-Setup-x64.exe`. It is not a runtime dependency of the portable application. The generated installer contains NSIS installer components, so the distribution includes the applicable NSIS zlib/libpng-style license notice.
 
 - Project: <https://nsis.sourceforge.io/>
 - License: <https://nsis.sourceforge.io/License>
@@ -192,7 +192,7 @@ The generated portable and installer include `LICENSE.txt`, this notice file and
 
 ### VB-CABLE
 
-VB-CABLE is optional external driver software installed manually by the user. Spotify Booster may open the fixed vendor URL <https://vb-audio.com/Cable/>, but it does not download, install, link, bundle or redistribute VB-CABLE.
+VB-CABLE is optional external driver software installed manually by the user. SpotBoost may open the fixed vendor URL <https://vb-audio.com/Cable/>, but it does not download, install, link, bundle or redistribute VB-CABLE.
 
 Its license and commercial-use conditions are controlled by VB-Audio. They are not covered by the MIT/Apache notices above.
 

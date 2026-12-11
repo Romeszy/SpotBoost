@@ -4,21 +4,21 @@
 
 Le canal stable GitHub est désormais implémenté via `GitHubUpdateService` et
 `UpdatesViewModel`. Dans Paramètres, la vérification est déclenchée par l’utilisateur.
-Elle consulte la dernière release stable du dépôt `Romeszy/Spotify-Booster`.
+Elle consulte la dernière release stable du dépôt `Romeszy/SpotBoost`.
 Les brouillons, préversions et versions inférieures ou identiques sont exclus.
 
-La release doit contenir `SpotifyBooster-Setup-x64.exe`, avec une taille valide
+La release doit contenir `SpotBoost-Setup-x64.exe`, avec une taille valide
 et un digest SHA-256 fourni par l’API GitHub. Un asset sans digest est refusé.
 Le téléchargement est borné et son hash et sa taille sont vérifiés avant lancement.
 GitHub et le compte qui publie les releases constituent la racine de confiance :
 ce hash ne remplace pas une signature indépendante de l’éditeur.
 
-Après clic sur Installer, l’installateur utilisateur s’ouvre puis Booster se
+Après clic sur Installer, l’installateur utilisateur s’ouvre puis SpotBoost se
 ferme par son chemin normal (sauvegarde/libération audio). Les nouveaux installateurs
 acceptent `/UPDATEPID` et attendent jusqu’à 30 secondes la fermeture du processus
 avant de remplacer les fichiers. L’assistant NSIS reste visible ; il permet de
 relancer l’application à la fin. Aucun droit administrateur n’est demandé.
-Une ancienne release NSIS sans ce protocole exige de vérifier que Booster est
+Une ancienne release NSIS sans ce protocole exige de vérifier que SpotBoost est
 fermé avant de poursuivre son assistant.
 
 Le portable peut vérifier la version, mais son remplacement reste manuel via
@@ -27,9 +27,13 @@ automatiquement ses réglages portables vers le dossier utilisateur.
 
 Publication : augmenter la version de l’application et du packaging, produire
 l’installateur, créer une release stable avec un tag `vX.Y.Z`, puis joindre
-`SpotifyBooster-Setup-x64.exe`. Vérifier que GitHub expose `digest: sha256:…`
+`SpotBoost-Setup-x64.exe`. Vérifier que GitHub expose `digest: sha256:…`
 pour cet asset. Une préversion seule ne sera pas proposée par ce canal.
 Le premier passage vers une version équipée de l’updater se fait manuellement.
+
+## Passage de la 0.2.2 à SpotBoost
+
+Le client 0.2.2 exige l’adresse `Romeszy/Spotify-Booster` et le nom `SpotifyBooster-Setup-x64.exe`. Ce dépôt de transition distribue le même binaire que le dépôt SpotBoost. Conserver cette release pour les installations qui se reconnectent plus tard. SpotBoost consulte ensuite directement son propre dépôt.
 
 ## Validation avant diffusion
 
@@ -41,7 +45,7 @@ Le premier passage vers une version équipée de l’updater se fait manuellemen
 6. Vérifier aussi le mode hors ligne et la copie portable (installation désactivée).
 
 Ces étapes réelles ne sont pas validées par les tests HTTP synthétiques.
-Les téléchargements vérifiés restent dans `%LOCALAPPDATA%\SpotifyBooster\Updates` ;
+Les téléchargements vérifiés restent dans `%LOCALAPPDATA%\SpotBoost\Updates` ;
 ils peuvent être supprimés après installation, lorsque NSIS est fermé.
 
 Les binaires actuels sont non signés. Ils ne constituent pas une release

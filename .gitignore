@@ -26,7 +26,7 @@ diagnostic-*.txt
 .env.local
 .env.*.local
 appsettings.Development.json
-src/SpotifyBooster.Api/appsettings.Development.json
+src/SpotBoost.Api/appsettings.Development.json
 backend/supabase/.local/
 
 # OS/editor noise
@@ -39,4 +39,4 @@ Thumbs.db
 .codex/
 
 # Local source image retained only for icon regeneration
-src/SpotifyBooster.App/Assets/SpotifyBooster-icon-chroma.png
+src/SpotBoost.App/Assets/SpotBoost-icon-chroma.png

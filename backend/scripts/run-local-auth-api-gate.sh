@@ -6,7 +6,7 @@ REPOSITORY="$(cd "$PROJECT/.." && pwd)"
 CERT="$PROJECT/supabase/.local/tls/supabase-local.crt"
 PROJECT_ID='spotify-booster-commercial-phase-a'
 PUBLISHABLE_KEY='sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH'
-TOOL_DIR="$(mktemp -d /tmp/spotify-booster-validation.XXXXXX)"
+TOOL_DIR="$(mktemp -d /tmp/spotboost-validation.XXXXXX)"
 DOTNET_DIR="$TOOL_DIR/dotnet"
 DOTNET_SDK_VERSION='8.0.423'
 DOTNET_SDK_ARCHIVE="$TOOL_DIR/dotnet-sdk-${DOTNET_SDK_VERSION}-linux-x64.tar.gz"
@@ -114,7 +114,7 @@ stop_runtime() {
 
 remove_tool_directory() {
   case "$TOOL_DIR" in
-    /tmp/spotify-booster-validation.*)
+    /tmp/spotboost-validation.*)
       if ! rm -rf -- "$TOOL_DIR" || [[ -e "$TOOL_DIR" ]]; then
         printf 'validation_cleanup=tool_directory_removal_failed\n' >&2
         return 1
@@ -220,11 +220,11 @@ timeout --foreground 180 env SSL_CERT_FILE="$CERT" \
 cd "$REPOSITORY"
 CURRENT_STAGE='dotnet_restore'
 timeout --foreground 300 "$DOTNET" restore \
-  src/SpotifyBooster.Api/SpotifyBooster.Api.csproj \
+  src/SpotBoost.Api/SpotBoost.Api.csproj \
   --locked-mode >"$TOOL_DIR/dotnet-restore.log" 2>&1
 CURRENT_STAGE='dotnet_build'
 timeout --foreground 300 "$DOTNET" build \
-  src/SpotifyBooster.Api/SpotifyBooster.Api.csproj \
+  src/SpotBoost.Api/SpotBoost.Api.csproj \
   --configuration Release --no-restore >"$TOOL_DIR/dotnet-build.log" 2>&1
 
 CURRENT_STAGE='api_start'
@@ -232,7 +232,7 @@ if is_api_port_listening; then
   printf 'api_start=port_in_use\n' >&2
   exit 1
 fi
-API_DLL="$REPOSITORY/src/SpotifyBooster.Api/bin/Release/net8.0/SpotifyBooster.Api.dll"
+API_DLL="$REPOSITORY/src/SpotBoost.Api/bin/Release/net8.0/SpotBoost.Api.dll"
 test -f "$API_DLL"
 env \
   SSL_CERT_FILE="$CERT" \
@@ -269,9 +269,9 @@ fi
 CURRENT_STAGE='auth_api_e2e'
 if ! timeout --foreground 240 env \
   SUPABASE_CA_FILE="$CERT" \
-  SPOTIFY_BOOSTER_API_ORIGIN='http://127.0.0.1:5080' \
-  SPOTIFY_BOOSTER_PUBLISHABLE_KEY="$PUBLISHABLE_KEY" \
-  SPOTIFY_BOOSTER_API_LOG="$TOOL_DIR/api.log" \
+  SPOTBOOST_API_ORIGIN='http://127.0.0.1:5080' \
+  SPOTBOOST_PUBLISHABLE_KEY="$PUBLISHABLE_KEY" \
+  SPOTBOOST_API_LOG="$TOOL_DIR/api.log" \
   SUPABASE_CLI="$CLI" \
   node "$PROJECT/scripts/e2e-auth-api.mjs" >"$TOOL_DIR/e2e.log" 2>&1; then
   grep -E '^auth_api_e2e_failed:[a-z0-9_]+$' "$TOOL_DIR/e2e.log" >&2 || true

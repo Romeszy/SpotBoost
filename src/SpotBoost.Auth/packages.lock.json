@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net8.0": {
+      "spotboost.contracts": {
+        "type": "Project"
+      },
+      "spotboost.core": {
+        "type": "Project",
+        "dependencies": {
+          "SpotBoost.Contracts": "[1.0.0, )"
+        }
+      }
+    },
+    "net8.0/win-x64": {}
+  }
+}
