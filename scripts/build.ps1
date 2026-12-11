@@ -4,7 +4,7 @@ param(
     [string]$Configuration = "Release",
     [switch]$NoRestore,
     [ValidatePattern("^\d+\.\d+\.\d+$")]
-    [string]$Version = "0.2.3",
+    [string]$Version = "0.2.4",
     [string]$InformationalVersion = $Version
 )
 

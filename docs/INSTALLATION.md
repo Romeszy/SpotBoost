@@ -10,7 +10,7 @@
 
 SpotBoost ne fournit aucun pilote, ne demande aucun privilège
 administrateur et ne configure pas le routage à votre place. La version
-applicative courante est `0.2.3`.
+applicative courante est `0.2.4`.
 
 .NET 8 atteint sa fin de support le 10 novembre 2026. Un paquet public maintenu après cette date devra migrer vers une version .NET prise en charge ou documenter explicitement son exception.
 

@@ -1,5 +1,13 @@
 # État du projet
 
+## SpotBoost 0.2.4 — 11 décembre 2026
+
+L’activation automatique n’attend plus Spotify ni les périphériques pendant
+30 secondes. La détection des applications est informative et démarre après
+la décision d’activation. Les anciennes clés JSON restent lisibles mais sans
+effet. L’activation automatique reste facultative après la première configuration.
+En l’absence de route valide, sélectionner les périphériques puis activer manuellement.
+
 ## Livraison 0.2.2 — publiée le 30 octobre 2026
 
 Interface et canal GitHub réunis pour une release Windows x64. Versions app,

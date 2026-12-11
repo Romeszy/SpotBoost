@@ -1582,12 +1582,6 @@
                           IsChecked="{Binding StartProcessingAutomatically}"
                           Content="Activer automatiquement le traitement au démarrage" />
                 <CheckBox Style="{StaticResource Setting.Check}"
-                          IsChecked="{Binding WaitForDevicesOnStartup}"
-                          Content="Attendre les périphériques audio au démarrage" />
-                <CheckBox Style="{StaticResource Setting.Check}"
-                          IsChecked="{Binding WaitForSpotifyOnStartup}"
-                          Content="Attendre Spotify avant l’activation automatique lorsqu’il est sélectionné" />
-                <CheckBox Style="{StaticResource Setting.Check}"
                           IsChecked="{Binding NotificationsEnabled}"
                           Content="Afficher les notifications importantes" />
                 <Grid Margin="0,9,0,0">

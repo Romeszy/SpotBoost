@@ -118,7 +118,5 @@
   "ToggleBassBoostHotkey",
   "ToggleEngineCommand",
   "ToggleProcessingHotkey",
-  "ToggleWindowHotkey",
-  "WaitForDevicesOnStartup",
-  "WaitForSpotifyOnStartup"
+  "ToggleWindowHotkey"
 ]

@@ -7,7 +7,7 @@ SetCompressor /SOLID lzma
 !include "FileFunc.nsh"
 
 !ifndef VERSION
-  !define VERSION "0.2.3"
+  !define VERSION "0.2.4"
 !endif
 !ifndef SOURCE_DIR
   !error "SOURCE_DIR must point to the portable publish directory."

@@ -48,7 +48,7 @@ La Phase A ne fournit pas Stripe, abonnement Pro réel, écrans de compte WPF,
 stockage DPAPI, licence hors ligne, updater, mise à jour obligatoire,
 Authenticode, environnement de production ou release commerciale.
 
-La version Windows actuelle est **SpotBoost 0.2.3**. Depuis la 0.2.2 installée, ouvrez les réglages et vérifiez les mises à jour. Pour la version portable, conservez le dossier `Data` en remplaçant les fichiers de l’application.
+La version Windows actuelle est **SpotBoost 0.2.4**. Depuis la 0.2.3 installée, ouvrez les réglages et vérifiez les mises à jour. Pour la version portable, conservez le dossier `Data` en remplaçant les fichiers de l’application.
 
 Pour la version 0.2.1 du 6 août 2026, la restauration
 verrouillée et le build Release des 13 projets ont réussi avec `0`

@@ -27,8 +27,6 @@ public enum UiNotificationSeverity
 public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 {
     private const int SetupStepCount = 7;
-    private static readonly TimeSpan StartupWaitTimeout =
-        TimeSpan.FromSeconds(30);
     private readonly IAudioDeviceService deviceService;
     private readonly IAudioEngine audioEngine;
     private readonly ISettingsService settingsService;
@@ -865,42 +863,6 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         }
     }
 
-    public bool WaitForDevicesOnStartup
-    {
-        get => settings.WaitForDevicesOnStartup;
-        set
-        {
-            if (value == settings.WaitForDevicesOnStartup)
-            {
-                return;
-            }
-
-            UpdateSettings(settings with
-            {
-                WaitForDevicesOnStartup = value,
-            });
-            OnPropertyChanged();
-        }
-    }
-
-    public bool WaitForSpotifyOnStartup
-    {
-        get => settings.WaitForSpotifyOnStartup;
-        set
-        {
-            if (value == settings.WaitForSpotifyOnStartup)
-            {
-                return;
-            }
-
-            UpdateSettings(settings with
-            {
-                WaitForSpotifyOnStartup = value,
-            });
-            OnPropertyChanged();
-        }
-    }
-
     public WindowCloseBehavior CloseBehavior
     {
         get => settings.CloseBehavior;
@@ -1610,7 +1572,6 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
             LoadFieldsFromSettings();
             await RefreshDevicesCoreAsync();
-            await RefreshApplicationsAsync();
             applicationState.SetSettings(settings);
             if (!settings.FirstRunCompleted)
             {
@@ -1630,13 +1591,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         if (settings.StartProcessingAutomatically
             && settings.FirstRunCompleted)
         {
-            await WaitForStartupPrerequisitesAsync();
-            bool spotifyReady =
-                !settings.WaitForSpotifyOnStartup
-                || !settings.ManualRouting.SelectedApplications.Contains(
-                    AudioApplicationKind.Spotify)
-                || SpotifyDetected;
-            if (HasValidRoute && spotifyReady)
+            if (HasValidRoute)
             {
                 await ToggleEngineAsync();
             }
@@ -1644,13 +1599,12 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
             {
                 ShowNotification(
                     UiNotificationSeverity.Warning,
-                    "Activation automatique en attente",
-                    spotifyReady
-                        ? "La route audio configurée n’est pas disponible."
-                        : "Spotify n’a pas été détecté avant la fin du délai de démarrage.");
+                    "Activation automatique impossible",
+                    "Vérifiez la source et la sortie audio, puis cliquez sur Activer.");
             }
         }
 
+        _ = RefreshApplicationsAsync();
         ScheduleSave();
     }
 
@@ -1943,58 +1897,6 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         SetupStep = 1;
         SetupPanicTested = false;
         CurrentPage = NavigationPage.Setup;
-    }
-
-    private async Task WaitForStartupPrerequisitesAsync()
-    {
-        bool waitForDevices =
-            settings.WaitForDevicesOnStartup && !HasValidRoute;
-        bool waitForSpotify =
-            settings.WaitForSpotifyOnStartup
-            && settings.ManualRouting.SelectedApplications.Contains(
-                AudioApplicationKind.Spotify)
-            && !SpotifyDetected;
-        if (!waitForDevices && !waitForSpotify)
-        {
-            return;
-        }
-
-        DateTimeOffset deadline = DateTimeOffset.UtcNow + StartupWaitTimeout;
-        IsBusy = true;
-        EngineStatusText = "Attente des prérequis de démarrage…";
-        try
-        {
-            while (DateTimeOffset.UtcNow < deadline
-                   && Volatile.Read(ref disposed) == 0)
-            {
-                if (waitForDevices)
-                {
-                    await RefreshDevicesCoreAsync();
-                    waitForDevices = !HasValidRoute;
-                }
-
-                if (waitForSpotify)
-                {
-                    await RefreshApplicationsAsync();
-                    waitForSpotify = !SpotifyDetected;
-                }
-
-                if (!waitForDevices && !waitForSpotify)
-                {
-                    return;
-                }
-
-                await Task.Delay(TimeSpan.FromSeconds(1));
-            }
-        }
-        finally
-        {
-            IsBusy = false;
-            if (!IsEngineRunning)
-            {
-                EngineStatusText = "Moteur arrêté";
-            }
-        }
     }
 
     private void ConfirmExpertMode()
@@ -2703,8 +2605,6 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         OnPropertyChanged(nameof(StartWithWindows));
         OnPropertyChanged(nameof(StartMinimized));
         OnPropertyChanged(nameof(StartProcessingAutomatically));
-        OnPropertyChanged(nameof(WaitForDevicesOnStartup));
-        OnPropertyChanged(nameof(WaitForSpotifyOnStartup));
         OnPropertyChanged(nameof(CloseBehavior));
         OnPropertyChanged(nameof(NotificationsEnabled));
         OnPropertyChanged(nameof(GlobalHotkeysEnabled));

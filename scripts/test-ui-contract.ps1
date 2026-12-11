@@ -9,6 +9,13 @@ $actual = @($window.SelectNodes('//@*') | ForEach-Object {
     }
 } | Sort-Object -Unique)
 $missing = @($expected | Where-Object { $_ -notin $actual })
+if ('WaitForDevicesOnStartup' -in $actual -or 'WaitForSpotifyOnStartup' -in $actual) {
+    throw 'Les anciennes attentes de démarrage ne doivent plus être proposées.'
+}
+$vm = Get-Content -LiteralPath (Join-Path $repo 'src/SpotBoost.App/ViewModels/MainViewModel.cs') -Raw
+if ($vm -match 'WaitFor(Spotify|Devices)OnStartup|WaitForStartupPrerequisitesAsync|spotifyReady') {
+    throw 'Un ancien réglage peut encore bloquer le démarrage.'
+}
 if ($missing.Count -gt 0) { throw "Liaisons fonctionnelles supprimées : $($missing -join ', ')" }
 
 $ns = [System.Xml.XmlNamespaceManager]::new($window.NameTable)
